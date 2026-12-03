@@ -26,6 +26,8 @@ export interface ServicoIntegra {
   dadosVazio?: boolean;
   /** Campos que o Serpro espera como número no JSON de "dados" (o exemplo oficial usa 1, não "1"). */
   camposNumericos?: string[];
+  /** Monta o "dados" do Serpro a partir dos campos simples do formulário (quando o formato oficial tem objetos dentro de objetos). */
+  montarDados?: (dados: Record<string, unknown>) => Record<string, unknown>;
 }
 
 /** Catálogo editável: ajuste os códigos conforme o contrato assim que as chaves chegarem. */
@@ -102,12 +104,26 @@ export const CATALOGO_SERVICOS: Record<string, ServicoIntegra> = {
   // MSGDETALHAMENTO62: a execução caracteriza CIÊNCIA da intimação (art. 23, §2º, III, Decreto 70.235/1972), como abrir a mensagem no e-CAC.
   caixaPostalDetalhe: { chave: 'caixaPostalDetalhe', descricao: 'Caixa Postal: abrir uma mensagem (CONTA COMO CIÊNCIA da intimação)', idSistema: 'CAIXAPOSTAL', idServico: 'MSGDETALHAMENTO62', versaoSistema: '1.0', operacao: 'Consultar', daCiencia: true, campos: [{ nome: 'isn', rotulo: 'Identificador (ISN) da mensagem, da lista', exemplo: '0000082838' }], procuracao: { codigo: '00006', nome: 'Caixa Postal - Mensagens' } },
   dctfwebGuia: { chave: 'dctfwebGuia', descricao: 'DCTFWeb: gerar a guia de arrecadação (DARF)', idSistema: 'DCTFWEB', idServico: 'GERARGUIA31', versaoSistema: '1.0', operacao: 'Emitir', campos: [{ nome: 'categoria', rotulo: 'Categoria (ex.: GERAL_MENSAL ou GERAL_13o_SALARIO)', exemplo: 'GERAL_MENSAL' }, { nome: 'anoPA', rotulo: 'Ano da apuração', exemplo: '2026' }, { nome: 'mesPA', rotulo: 'Mês da apuração (não use no 13º)', exemplo: '09', opcional: true }], procuracao: { codigo: '00103', nome: 'Acessar o sistema DCTFWeb' } },
+  // PAGTOWEB (Integra Contador): comprovante de pagamento de DARF/DAS/DAE da Receita. NÃO alcança FGTS (Caixa/FGTS Digital). Procuração do e-CAC: confirmar o código na tabela "Serviços x Procurações" do Serpro antes de exibir.
+  pagamentosReceita: { chave: 'pagamentosReceita', descricao: 'Comprovante de pagamento (DARF/DAS/INSS): ver o que a Receita já recebeu no período. CONSULTA PAGA: R$ 1,00 (a 1ª da semana por empresa é grátis; custo do Serpro R$ 0,24)', idSistema: 'PAGTOWEB', idServico: 'PAGAMENTOS71', versaoSistema: '1.0', operacao: 'Consultar',
+    campos: [{ nome: 'dataInicial', rotulo: 'Pagos a partir de (AAAA-MM-DD)', exemplo: '2026-11-01' }, { nome: 'dataFinal', rotulo: 'Pagos até (AAAA-MM-DD)', exemplo: '2026-12-03' }],
+    montarDados: (d) => ({ intervaloDataArrecadacao: { dataInicial: String(d.dataInicial), dataFinal: String(d.dataFinal) }, primeiroDaPagina: 0, tamanhoDaPagina: 100 }) },
+  comprovantePagamentoOficial: { chave: 'comprovantePagamentoOficial', descricao: 'Comprovante de pagamento OFICIAL em PDF (DARF/DAS/INSS). CONSULTA PAGA: R$ 1,00 (a 1ª da semana por empresa é grátis; custo do Serpro R$ 0,32)', idSistema: 'PAGTOWEB', idServico: 'EMITECOMPROVANTEPAGAMENTO72', versaoSistema: '1.0', operacao: 'Emitir',
+    campos: [{ nome: 'numeroDocumento', rotulo: 'Número do documento de arrecadação (veja na consulta de pagamentos)', exemplo: '07202636999999999' }] },
 };
 
 /** Domínio de categorias da DCTFWeb (página "Dados de domínio" do Serpro): nome e código aceitos. */
 export const CATEGORIAS_DCTFWEB: Record<string, number> = { GERAL_MENSAL: 40, GERAL_13o_SALARIO: 41, AFERICAO: 44, ESPETACULO_DESPORTIVO: 45, RECLAMATORIA_TRABALHISTA: 46, PF_MENSAL: 50, PF_13o_SALARIO: 51 };
 
 /** Confere categoria e período antes de gastar uma consulta paga. Devolve o texto do erro ou null se estiver certo. */
+export function validarDadosPagtoWeb(idServico: string, dados: Record<string, string>): string | null {
+  if (idServico === 'EMITECOMPROVANTEPAGAMENTO72') return /^\d{10,30}$/.test(String(dados.numeroDocumento ?? '')) ? null : 'Informe o número do documento: só números (veja na consulta de pagamentos).';
+  const ok = (v: unknown) => /^20\d{2}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(String(v ?? ''));
+  if (!ok(dados.dataInicial) || !ok(dados.dataFinal)) return 'Informe as duas datas no formato AAAA-MM-DD, por exemplo 2026-11-01.';
+  if (dados.dataInicial > dados.dataFinal) return 'A data inicial não pode ser depois da final.';
+  return null;
+}
+
 export function validarDadosDctfweb(dados: Record<string, string>): string | null {
   const cat = String(dados.categoria ?? '');
   const codigo = /^\d+$/.test(cat) ? Number(cat) : CATEGORIAS_DCTFWEB[cat];
@@ -190,7 +206,7 @@ export function montarPedido(servico: ServicoIntegra, cnpjContratante: string, c
     contratante: { numero: contratante, tipo: 2 },
     autorPedidoDados: { numero: autor, tipo: 2 },
     contribuinte: { numero: contribuinte, tipo: 2 },
-    pedidoDados: { idSistema: servico.idSistema, idServico: servico.idServico, versaoSistema: servico.versaoSistema, dados: servico.dadosVazio ? '' : JSON.stringify(numerar(servico, dados)) },
+    pedidoDados: { idSistema: servico.idSistema, idServico: servico.idServico, versaoSistema: servico.versaoSistema, dados: servico.dadosVazio ? '' : JSON.stringify(servico.montarDados ? servico.montarDados(dados) : numerar(servico, dados)) },
   };
 }
 
