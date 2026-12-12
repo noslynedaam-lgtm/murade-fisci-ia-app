@@ -660,8 +660,10 @@ async function localizarEmpresaDaDona(cnpj: string, criar?: { razaoSocial: strin
         return { userId, tenantId, ...r.resultado };
       }
     }
-    // Só arquivada (excluída) e nenhuma ativa: não cria cadastro novo por este caminho.
-    if (criar && arquivada) throw new EmpresaExcluidaError();
+    // Só arquivada (excluída) e nenhuma ativa: o pedido vem do DP/Fiscal, onde a empresa está ATIVA e a pessoa clicou.
+    // Regra do dono: excluir nunca bloqueia o CNPJ — o arquivado fica guardado como histórico e nasce um cadastro novo
+    // logo abaixo (Ferragista JE, 12/12/2026: DCTFWeb travava com "Empresa excluída"). A liberação do Serpro continua valendo.
+    void arquivada;
     // Empresa de escritório cliente (vem do DP): a conta central guarda o registro para controlar a cota
     // semanal por CNPJ. O registro nasce só quando a consulta é de fato pedida.
     if (criar && tenants[0]) {
