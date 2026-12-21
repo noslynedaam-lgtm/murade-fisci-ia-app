@@ -46,6 +46,7 @@ import companyCertificateRoutes from "./src/server/companyCertificate.routes";
 import sefazDistributionRoutes from "./src/server/sefazDistribution.routes";
 import reformaRoutes from "./src/server/reforma.routes";
 import ssoRoutes from "./src/server/sso.routes";
+import { instrucaoComALei, trechosDaLegislacao } from "./src/server/legislacaoGuardada";
 
 dotenv.config();
 
@@ -597,6 +598,7 @@ app.post("/api/ia-fiscal/consultar", async (req, res) => {
 
     // Se temos cliente Gemini inicializado
     if (ai) {
+      const lei = await trechosDaLegislacao(pergunta); // 57 i: texto oficial guardado
       const modelos = ["gemini-3.6-flash", "gemini-3.8-flash"];
 
       for (const modelo of modelos) {
@@ -605,7 +607,7 @@ app.post("/api/ia-fiscal/consultar", async (req, res) => {
             model: modelo,
             contents,
             config: {
-              systemInstruction: SYSTEM_INSTRUCTION_FISCAL,
+              systemInstruction: SYSTEM_INSTRUCTION_FISCAL + instrucaoComALei(lei),
               temperature: 0.2,
               tools: [{ googleSearch: {} }],
             },
@@ -627,7 +629,9 @@ app.post("/api/ia-fiscal/consultar", async (req, res) => {
             }
 
             const groundingChunks = response.candidates?.[0]?.groundingMetadata?.groundingChunks || [];
-            const fontesEncontradas = groundingChunks
+            // a lei guardada só conta como fonte quando a resposta traz o link dela
+            const daLei = lei.filter((a) => a.link && textoResposta!.includes(a.link)).map((a) => ({ web: { uri: a.link, title: `${a.titulo}${a.artigo ? `, ${a.artigo}` : ''}` } }));
+            const fontesEncontradas = [...daLei, ...groundingChunks]
               .map((chunk) => chunk.web)
               .filter((web): web is { uri: string; title?: string } => Boolean(web?.uri))
               .filter((web) => {
