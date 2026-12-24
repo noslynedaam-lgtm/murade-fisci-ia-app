@@ -141,7 +141,7 @@ export function ConfiguracaoIntegracaoScreen({
   const [usuariosPermissao, setUsuariosPermissao] = useState<UsuarioPermissao[]>([
     {
       id: '1',
-      usuario: 'Contador (Admin Murad)',
+      usuario: 'Contador (Admin Rumvex)',
       nivel: '🔴 Administrador Geral',
       dp: '✅ Ler/Escrever',
       fiscal: '✅ Ler/Escrever',
@@ -353,7 +353,7 @@ export function ConfiguracaoIntegracaoScreen({
           </span>
           <div>
             <span className="text-xs font-bold text-slate-800 block">
-              Estrutura Unificada de Integração MURAD
+              Estrutura Unificada de Integração RUMVEX
             </span>
             <span className="text-[11px] text-slate-500">
               O mesmo painel de configuração opera nos 3 sistemas da contabilidade
@@ -373,7 +373,7 @@ export function ConfiguracaoIntegracaoScreen({
             }`}
           >
             <span>🤖</span>
-            <span>Murad Fisco IA (Central Gov)</span>
+            <span>Rumvex Fisco IA (Central Gov)</span>
           </button>
 
           <button
@@ -386,7 +386,7 @@ export function ConfiguracaoIntegracaoScreen({
             }`}
           >
             <span>🧑‍💼</span>
-            <span>MURAD DP</span>
+            <span>RUMVEX DP</span>
           </button>
 
           <button
@@ -399,7 +399,7 @@ export function ConfiguracaoIntegracaoScreen({
             }`}
           >
             <span>⚖️</span>
-            <span>MURAD FISCAL</span>
+            <span>RUMVEX FISCAL</span>
           </button>
         </div>
       </div>
@@ -414,7 +414,7 @@ export function ConfiguracaoIntegracaoScreen({
             <div>
               <div className="flex items-center gap-2">
                 <span className="text-sm font-black text-white tracking-wide">
-                  MURAD — STATUS DOS MÓDULOS
+                  RUMVEX — STATUS DOS MÓDULOS
                 </span>
                 <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-500/20 text-blue-300 border border-blue-500/30">
                   v{MURADE_CONFIG.versao}
@@ -577,7 +577,7 @@ export function ConfiguracaoIntegracaoScreen({
               <div className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/20 text-[10px] font-black uppercase tracking-wider mb-2">
                 <Settings className="w-3 h-3" />
                 <span>
-                  Instância Ativa: {config.sistemaAtual === 'fiasco' ? '🤖 Murad Fisco IA (Central)' : config.sistemaAtual === 'dp' ? '🧑‍💼 MURAD DP' : '⚖️ MURAD FISCAL'}
+                  Instância Ativa: {config.sistemaAtual === 'fiasco' ? '🤖 Rumvex Fisco IA (Central)' : config.sistemaAtual === 'dp' ? '🧑‍💼 RUMVEX DP' : '⚖️ RUMVEX FISCAL'}
                 </span>
               </div>
               <h1 className="text-xl sm:text-2xl font-black tracking-tight">
@@ -689,7 +689,7 @@ export function ConfiguracaoIntegracaoScreen({
                   <span className="text-2xl">🧑‍💼</span>
                   <div>
                     <div className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
-                      <span>MURAD DP (Departamento Pessoal)</span>
+                      <span>RUMVEX DP (Departamento Pessoal)</span>
                       {config.sistemaAtual === 'dp' && (
                         <span className="text-[9px] bg-blue-100 text-blue-800 px-1.5 py-0.2 rounded font-black">
                           SISTEMA ATUAL
@@ -717,7 +717,7 @@ export function ConfiguracaoIntegracaoScreen({
                   <span className="text-2xl">⚖️</span>
                   <div>
                     <div className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
-                      <span>MURAD FISCAL (Escrita & Tributos)</span>
+                      <span>RUMVEX FISCAL (Escrita & Tributos)</span>
                       {config.sistemaAtual === 'fiscal' && (
                         <span className="text-[9px] bg-amber-100 text-amber-800 px-1.5 py-0.2 rounded font-black">
                           SISTEMA ATUAL
@@ -745,7 +745,7 @@ export function ConfiguracaoIntegracaoScreen({
                   <span className="text-2xl">🤖</span>
                   <div>
                     <div className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
-                      <span>Murad Fisco IA — Compliance Fiscal & Governo</span>
+                      <span>Rumvex Fisco IA — Compliance Fiscal & Governo</span>
                       {config.sistemaAtual === 'fiasco' && (
                         <span className="text-[9px] bg-indigo-100 text-indigo-800 px-1.5 py-0.2 rounded font-black">
                           SISTEMA ATUAL

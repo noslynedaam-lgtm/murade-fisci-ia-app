@@ -5,7 +5,7 @@ export default function BarraLateral({ navegarPara }) {
   return (
     <View style={styles.barraLateral}>
       {/* 💧 Marca d'água MURADE */}
-      <Text style={styles.marcaDAgua}>MURADE</Text>
+      <Text style={styles.marcaDAgua}>RUMVEX</Text>
 
       {/* LOGO */}
       <View style={styles.cabecalho}>
@@ -15,7 +15,7 @@ export default function BarraLateral({ navegarPara }) {
 
       {/* PAINEL MURADE */}
       <View style={styles.painelMurad}>
-        <Text style={styles.tituloPainel}>👑 MURADE</Text>
+        <Text style={styles.tituloPainel}>👑 RUMVEX</Text>
         <Text style={styles.textoPainel}>Acesso Master</Text>
       </View>
 

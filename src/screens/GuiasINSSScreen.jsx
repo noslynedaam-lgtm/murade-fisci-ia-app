@@ -563,7 +563,7 @@ export default function GuiasINSSScreen({ navigation = null, onVoltar = null } =
             <div className="border-2 border-slate-900 rounded-xl overflow-hidden text-xs bg-white shadow-xs">
               <div className="bg-slate-900 text-white p-3 flex items-center justify-between">
                 <div>
-                  <span className="text-[10px] font-extrabold uppercase tracking-wider block text-amber-400">MURADE · CONTROLE LOCAL</span>
+                  <span className="text-[10px] font-extrabold uppercase tracking-wider block text-amber-400">RUMVEX · CONTROLE LOCAL</span>
                   <span className="text-sm font-black">
                     Dados informados pela equipe
                   </span>

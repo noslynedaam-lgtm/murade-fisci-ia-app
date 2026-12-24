@@ -2,7 +2,7 @@
 
 ## Situação verificada
 
-O serviço `murade-fisco-ia` está publicado no Render. A implantação inicial usa temporariamente o PostgreSQL existente do Murade Fiscal, com credencial de runtime restrita ao schema `fiscoia`; depois deverá ser migrada para um PostgreSQL dedicado.
+O serviço `murade-fisco-ia` está publicado no Render. A implantação inicial usa temporariamente o PostgreSQL existente do Rumvex Fiscal, com credencial de runtime restrita ao schema `fiscoia`; depois deverá ser migrada para um PostgreSQL dedicado.
 
 ## Serviço esperado
 
@@ -11,7 +11,7 @@ O serviço `murade-fisco-ia` está publicado no Render. A implantação inicial 
 - Start command: `npm start`
 - Health check path: `/api/health`
 - Readiness path: `/api/ready`
-- PostgreSQL: usar temporariamente o serviço existente do Murade Fiscal com schema e papel de runtime limitados conforme abaixo. Não reutilizar a `DATABASE_URL` administrativa no serviço web. Migrar para serviço PostgreSQL próprio quando o plano dedicado estiver disponível.
+- PostgreSQL: usar temporariamente o serviço existente do Rumvex Fiscal com schema e papel de runtime limitados conforme abaixo. Não reutilizar a `DATABASE_URL` administrativa no serviço web. Migrar para serviço PostgreSQL próprio quando o plano dedicado estiver disponível.
 
 ## Variáveis privadas
 
@@ -27,8 +27,8 @@ Configure no ambiente do serviço, sem prefixo `VITE_` para segredos:
 - `GEMINI_API_KEY`: opcional para a assistente.
 - `SERPRO_VALIDACAO_CONSUMER_KEY` e `SERPRO_VALIDACAO_CONSUMER_SECRET`: opcional, credenciais de validação.
 - `SERPRO_PRODUCAO_CONSUMER_KEY` e `SERPRO_PRODUCAO_CONSUMER_SECRET`: opcional, credenciais de produção.
-- `MURADE_INTEGRATION_TOKEN`: segredo servidor-servidor igual ao configurado no Murade Fiscal. Usado somente pela sincronização autenticada de documentos fiscais; nunca exponha com prefixo `VITE_`.
-- `MURADE_FISCAL_SERVER_URL`: URL HTTPS do serviço Murade Fiscal. O sincronizador aceita apenas `https://murade-fiscal-1.onrender.com`.
+- `MURADE_INTEGRATION_TOKEN`: segredo servidor-servidor igual ao configurado no Rumvex Fiscal. Usado somente pela sincronização autenticada de documentos fiscais; nunca exponha com prefixo `VITE_`.
+- `MURADE_FISCAL_SERVER_URL`: URL HTTPS do serviço Rumvex Fiscal. O sincronizador aceita apenas `https://murade-fiscal-1.onrender.com`.
 
 A sincronização Fiscal → Fisco IA é iniciada por usuário autenticado, empresa e período, com confirmação na tela. Ela importa somente XMLs completos entregues pelo contrato servidor-servidor, valida CNPJ/chave/modelo novamente, cifra o XML no PostgreSQL e deixa os documentos como `PENDING_REVIEW`. Cada execução limita-se a 20 documentos, busca no máximo dois XMLs por página e pode continuar pela paginação. Metadados sem XML completo são reportados, sem gerar XML fictício. Não cria lançamentos nem transmite declarações ou guias.
 
@@ -40,7 +40,7 @@ Nunca coloque credenciais em `VITE_*`, no código, no Git ou no navegador.
 
 ### PostgreSQL compartilhado com schema restrito (configuração inicial autorizada)
 
-O serviço web não deve receber a URL administrativa do Murade Fiscal. O schema `fiscoia` foi provisionado com o papel administrativo do banco como proprietário e uma credencial de runtime separada para `fiscoia_runtime`. Não reutiliza nem altera tabelas de outro schema.
+O serviço web não deve receber a URL administrativa do Rumvex Fiscal. O schema `fiscoia` foi provisionado com o papel administrativo do banco como proprietário e uma credencial de runtime separada para `fiscoia_runtime`. Não reutiliza nem altera tabelas de outro schema.
 
 Configure o serviço web apenas com `FISCOIA_PGHOST`, `FISCOIA_PGPORT`, `FISCOIA_PGDATABASE`, `FISCOIA_PGUSER=fiscoia_runtime` e a mesma senha secreta `FISCOIA_PGPASSWORD`. Para esse serviço, não configure `DATABASE_URL` nem `FISCOIA_MIGRATION_DATABASE_URL`.
 

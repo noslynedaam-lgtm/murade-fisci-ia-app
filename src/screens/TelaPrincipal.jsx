@@ -12,7 +12,7 @@ export default function TelaPrincipal({ navegarPara = () => {} }) {
         {/* ============================================== */}
         <View style={styles.barraLateral}>
           {/* 💧 Marca d'água MURADE */}
-          <Text style={styles.marcaDAgua}>MURADE</Text>
+          <Text style={styles.marcaDAgua}>RUMVEX</Text>
 
           <View style={styles.logoArea}>
             <Text style={styles.logoTexto}>FISCOIA</Text>
@@ -20,7 +20,7 @@ export default function TelaPrincipal({ navegarPara = () => {} }) {
           </View>
 
           <View style={styles.painelMurad}>
-            <Text style={styles.painelTitulo}>👑 MURADE</Text>
+            <Text style={styles.painelTitulo}>👑 RUMVEX</Text>
             <Text style={styles.painelSub}>Acesso Master Ativo</Text>
           </View>
 
@@ -61,7 +61,7 @@ export default function TelaPrincipal({ navegarPara = () => {} }) {
         <ScrollView style={styles.conteudo}>
           <View style={styles.cabecalhoTopo}>
             <Text style={styles.tituloPagina}>Painel de Conformidade Fiscal</Text>
-            <Text style={styles.subtituloPagina}>Bem-vindo, MURAD</Text>
+            <Text style={styles.subtituloPagina}>Bem-vindo, RUMVEX</Text>
           </View>
 
           {/* CARDS */}

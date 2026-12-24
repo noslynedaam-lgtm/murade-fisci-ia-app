@@ -4,7 +4,6 @@ import { Shield, Lock, Mail, ArrowRight, AlertCircle, CheckCircle2, Crown } from
 import { login } from '../../services/auth/auth.service';
 import { UsuarioAuth } from '../../types';
 import { TIPOS_USUARIO, TipoUsuario } from '../../config/Permissoes';
-import SimboloContabil from '../../components/SimboloContabil';
 
 interface LoginScreenProps {
   onLoginSucesso: (usuario: UsuarioAuth, precisaAtivar2fa?: boolean) => void;
@@ -89,19 +88,15 @@ export default function LoginScreen({
   return (
     <div className="min-h-[85vh] flex items-center justify-center p-4 w-full">
       <div className="bg-white rounded-3xl border border-indigo-100 shadow-2xl max-w-md w-full p-6 sm:p-8 space-y-6 relative overflow-hidden">
-        {/* Faixa decorativa superior */}
-        <div className="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-indigo-800 via-indigo-600 to-amber-500"></div>
+        {/* Marca: a arte do logo só fica sobre #070b15, a cor de fundo dela */}
+        <div className="-mx-6 -mt-6 bg-[#070b15] px-6 pb-3 pt-1 text-center sm:-mx-8 sm:-mt-8">
+          <img src="/logo-rumvex-fundo-escuro.png?v=1" alt="Rumvex" width={870} height={440} className="mx-auto h-24 w-auto sm:h-28" />
+          <h2 className="text-xs font-semibold tracking-[0.25em] text-[#38BDF8]">FISCO IA</h2>
+        </div>
 
-        {/* Logo & Marca */}
-        <div className="text-center space-y-2 pt-2">
-          <div className="flex justify-center">
-            <SimboloContabil tamanho="xl" comBrilho={true} />
-          </div>
+        <div className="text-center">
           <div>
-            <h2 className="text-2xl font-black text-slate-900 tracking-tight flex items-center justify-center gap-2">
-              <span>Murad Fisco IA</span>
-            </h2>
-            <p className="text-xs text-indigo-900 font-semibold mt-0.5">
+            <p className="text-xs text-indigo-900 font-semibold">
               Compliance Fiscal com IA
             </p>
             <p role="note" className="text-[11px] text-emerald-900 bg-emerald-50 border border-emerald-200 rounded-lg p-2 mt-3">Acesso validado no servidor, com sessão protegida por cookie seguro.</p>

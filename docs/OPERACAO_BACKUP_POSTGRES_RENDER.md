@@ -1,4 +1,4 @@
-# Backup PostgreSQL do Murade Fisco IA no Render
+# Backup PostgreSQL do Rumvex Fisco IA no Render
 
 Status: **backup indisponível no plano atual**. No painel Render foi localizado `murade-banco` (PostgreSQL 18, Free), ID `dpg-db80ev0u01pc738eju5g-a`, no projeto `murade-fiscal`. O painel informa expiração em **13/11/2026** e que o banco será excluído se não for migrado para um plano pago. As opções Recovery/PITR e Create export estão desativadas no Free.
 

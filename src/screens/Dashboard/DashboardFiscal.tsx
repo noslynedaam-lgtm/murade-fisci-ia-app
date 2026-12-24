@@ -29,7 +29,7 @@ export default function DashboardFiscal({ planoAtivoId, onNavegar }: DashboardFi
         }}
       >
         <div className="flex items-center gap-3.5 z-10">
-          {/* Símbolo Contábil (Colunas + Cobra + Cifrão) com brilho animado */}
+          {/* Símbolo Rumvex */}
           <SimboloContabil tamanho="lg" comBrilho={true} />
 
           <div className="space-y-1">
@@ -38,7 +38,7 @@ export default function DashboardFiscal({ planoAtivoId, onNavegar }: DashboardFi
               <span>Painel fiscal local • integrações externas não conectadas</span>
             </div>
             <h1 className="text-lg sm:text-2xl font-black tracking-tight flex items-center gap-2 flex-wrap">
-              <span className="text-white tracking-tight">Murad Fisco IA</span>
+              <span className="text-white tracking-tight">Rumvex <span className="font-semibold text-[#38BDF8]">Fisco IA</span></span>
               <span className="text-xs text-indigo-300 font-semibold hidden sm:inline">
                 • Ferramentas de apoio fiscal com IA
               </span>
@@ -320,7 +320,7 @@ export default function DashboardFiscal({ planoAtivoId, onNavegar }: DashboardFi
                   <SimboloContabil tamanho="sm" comBrilho={false} />
                 </span>
                 <span className="text-xs font-black text-slate-900 tracking-tight">
-                  Murad Fisco IA
+                  Rumvex Fisco IA
                 </span>
               </div>
               <span className="text-[10px] font-bold text-indigo-700 bg-indigo-100/80 px-2 py-0.5 rounded-full border border-indigo-200">

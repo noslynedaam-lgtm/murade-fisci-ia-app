@@ -1,4 +1,4 @@
-# Manual do Murade Fisco IA
+# Manual do Rumvex Fisco IA
 
 Este manual foi escrito a partir do código e dos arquivos deste repositório (situação de 20/11/2026, commit `7a91128`).
 Ele serve para o dono do sistema e para um programador contratado entenderem, consertarem e manterem o Fisco IA
@@ -48,8 +48,8 @@ Regras deste manual:
 
 ## 1. O que é o Fisco IA
 
-O Murade Fisco IA é um dos sistemas Murade (junto com Fiscal, DP e Contábil). Ele roda na internet, no **Render**,
-e guarda os dados num banco **PostgreSQL** compartilhado com o Murade Fiscal, numa área separada chamada `fiscoia`.
+O Rumvex Fisco IA é um dos sistemas Rumvex (junto com Fiscal, DP e Contábil). Ele roda na internet, no **Render**,
+e guarda os dados num banco **PostgreSQL** compartilhado com o Rumvex Fiscal, numa área separada chamada `fiscoia`.
 
 Dados de referência (não são senhas):
 
@@ -65,7 +65,7 @@ Observação: o arquivo antigo `docs/DEPLOY_FISCO_IA_RENDER.md` cita outro repos
 
 Quem usa o sistema:
 
-- **Dono do sistema (conta administradora)**: é você. Vê o "Painel MURADE", cadastra escritórios contratantes,
+- **Dono do sistema (conta administradora)**: é você. Vê o "Painel RUMVEX", cadastra escritórios contratantes,
   libera consultas ao Serpro, vê o consumo para cobrança.
 - **Escritórios clientes**: cada escritório só enxerga as próprias empresas. Dentro do escritório, os papéis são
   proprietário (OWNER), administrador (ADMIN) e equipe. Só proprietário/administrador fazem consultas oficiais.
@@ -75,10 +75,10 @@ Quem usa o sistema:
 Itens confirmados no código:
 
 1. **Cadastro de empresas por escritório** (menu "Cadastrar Empresa" e "Clientes / Empresas"). Cada escritório só vê as suas.
-2. **Empresas trazidas do Murade Fiscal automaticamente** (robô de empresas, ver seção 6).
-3. **Notas fiscais**: o robô sincronizador traz do Murade Fiscal as notas já guardadas lá. Também existe a consulta
+2. **Empresas trazidas do Rumvex Fiscal automaticamente** (robô de empresas, ver seção 6).
+3. **Notas fiscais**: o robô sincronizador traz do Rumvex Fiscal as notas já guardadas lá. Também existe a consulta
    à **Distribuição DF-e da SEFAZ** com o certificado A1 da empresa (só quando a pessoa pede e confirma na tela).
-4. **Conferência (radar)**: compara as notas guardadas no Fisco IA com as do Murade Fiscal e aponta diferenças.
+4. **Conferência (radar)**: compara as notas guardadas no Fisco IA com as do Rumvex Fiscal e aponta diferenças.
 5. **Consultas oficiais ao Serpro — Integra Contador** (bloco "Consulta oficial (SERPRO / Receita Federal)",
    que aparece na tela "Início" e na tela "Integração SERPRO"). Serviços que existem no catálogo do código:
    - Situação fiscal (relatório em PDF);
@@ -103,7 +103,7 @@ Itens confirmados no código:
 7. **Liberação da consulta ao Serpro pelo dono**, por empresa ou por escritório inteiro (seção 4).
 8. **Consumo do Serpro para cobrança** (quadro "Consumo do SERPRO para cobrança", só para o dono), com botão
    "Baixar Excel (.csv)". O ciclo vai do dia 21 de um mês ao dia 20 do mês seguinte (fuso de Brasília).
-9. **Exclusão de empresa em cascata** com os outros sistemas Murade (seção 5).
+9. **Exclusão de empresa em cascata** com os outros sistemas Rumvex (seção 5).
 10. **Agente IA** (conversa por texto e voz): consulta dados, mostra robôs, propõe ações que só acontecem depois que
     a pessoa confirma no cartão da tela.
 11. **Assistente fiscal (perguntas de legislação)**: responde pesquisando na internet e, para assuntos que mudam
@@ -160,15 +160,15 @@ Também é possível pedir à Agente IA ("ver liberações do Serpro", "liberar 
 e só libera depois que você confirma.
 
 **CNPJ do escritório**: para escritório cliente consultar, o CNPJ dele precisa estar cadastrado. O robô de empresas
-preenche automaticamente quando o Murade Fiscal já tem o CNPJ (até a próxima rodada, a cada 10 minutos). O dono também
-pode cadastrar à mão: no **"Painel MURADE"**, quadro **"Escritórios contratantes"**, na linha do escritório clique no botão
+preenche automaticamente quando o Rumvex Fiscal já tem o CNPJ (até a próxima rodada, a cada 10 minutos). O dono também
+pode cadastrar à mão: no **"Painel RUMVEX"**, quadro **"Escritórios contratantes"**, na linha do escritório clique no botão
 **"CNPJ do escritório"** (se já tiver CNPJ, o botão mostra "CNPJ" seguido do número), digite o CNPJ e confirme.
 
 ## 5. Excluir empresa (exclusão em cascata)
 
 - Excluir uma empresa no Fisco IA **não apaga nada de verdade**: ela é **arquivada**. Notas, certificados e histórico
   ficam guardados.
-- Depois de arquivar, o Fisco IA avisa o Murade Fiscal (o "hub"), que apaga a empresa no Fiscal, DP e Contábil.
+- Depois de arquivar, o Fisco IA avisa o Rumvex Fiscal (o "hub"), que apaga a empresa no Fiscal, DP e Contábil.
 - O caminho contrário também existe: se a empresa for excluída no Fiscal, o Fiscal manda o Fisco IA arquivar o CNPJ
   em todos os escritórios que o tenham.
 - **Nenhum CNPJ fica bloqueado**: dá para cadastrar de novo depois.
@@ -183,9 +183,9 @@ Todos os robôs ficam no arquivo `server.ts` (e `src/server/sincronizacaoAutomat
 
 | Robô | O que faz | De quanto em quanto tempo |
 |---|---|---|
-| Robô Sincronizador (Fiscal → Fisco IA) | Lê do Murade Fiscal as notas já guardadas e traz para o Fisco IA, uma empresa por vez. Não consulta a SEFAZ. | Confere a cada minuto; cada empresa a cada 61 minutos. Começa 90 s depois de ligar. |
+| Robô Sincronizador (Fiscal → Fisco IA) | Lê do Rumvex Fiscal as notas já guardadas e traz para o Fisco IA, uma empresa por vez. Não consulta a SEFAZ. | Confere a cada minuto; cada empresa a cada 61 minutos. Começa 90 s depois de ligar. |
 | Robô de Empresas (Fiscal → Fisco IA) | Traz toda empresa do Fiscal para o escritório certo (e-mail do proprietário igual). Só cria o que falta; não altera nem reativa o que foi excluído. Preenche o CNPJ do escritório quando está vazio. | A cada 10 minutos (primeira vez 1 minuto depois de ligar). |
-| Robô Mensageiro | Reenvia pedidos entre as Agentes dos sistemas Murade que não chegaram. | A cada 1 minuto. |
+| Robô Mensageiro | Reenvia pedidos entre as Agentes dos sistemas Rumvex que não chegaram. | A cada 1 minuto. |
 | Robô de Aviso de Cobranças (Serpro) | Às 20h (Brasília) manda por e-mail ao dono o resumo das consultas **cobradas** do dia. Só lê. | Confere a cada 10 minutos; envia na janela das 20h–21h. |
 | Robô Conferidor de Segurança do Login | Confere as últimas 24 h do login (senhas erradas, bloqueios, códigos de emergência, se o dono tem o código ligado). Só lê. | A cada 2 horas. |
 | Robô Conferidor das Liberações (Serpro) | Confere se alguma empresa usou o Serpro sem estar liberada e quantas esperam liberação. Só lê. | A cada 6 horas. |
@@ -227,7 +227,7 @@ Entre em `https://dashboard.render.com` com a sua conta.
 
 1. Dentro do serviço, no menu da esquerda, clique em **"Logs"**.
 2. Use a caixa de busca do log para procurar palavras como `erro`, `Falha`, `Migração`, `serpro`.
-3. Ao ligar, o sistema escreve: `Servidor Murade Fisco IA executando na porta ...` e, sobre o banco,
+3. Ao ligar, o sistema escreve: `Servidor Rumvex Fisco IA executando na porta ...` e, sobre o banco,
    `Migrações do banco em dia.` ou `As migrações não foram aplicadas; o sistema abre assim mesmo.`
 
 **Reiniciar sem publicar código novo (Restart):**
@@ -286,14 +286,14 @@ Ficam no Render, em **Environment**. **Nunca** coloque valores neste manual, no 
 | `SERPRO_DCTFWEB_TRANSMISSAO_HABILITADA` | Interruptor da transmissão da DCTFWeb. Só funciona com `true`. |
 | `SERPRO_CND_BASE_URL`, `SERPRO_CND_TOKEN_URL`, `SERPRO_CND_CONSUMER_KEY`, `SERPRO_CND_CONSUMER_SECRET` | Produto "Consulta CND" do Serpro (CND federal). Só aceita endereços `https` do `serpro.gov.br`. Sem elas, a tela diz "não configurada". |
 
-**Ligação com os outros sistemas Murade**
+**Ligação com os outros sistemas Rumvex**
 
 | Nome | Para que serve |
 |---|---|
-| `MURADE_INTEGRATION_TOKEN` | Senha comum entre os sistemas Murade (precisa ser igual no Fiscal, DP e Fisco IA). Sem ela, robôs de integração, ponte do Serpro e exclusão em cascata não funcionam. |
-| `MURADE_FISCAL_SERVER_URL` | Endereço do Murade Fiscal usado na sincronização de notas e na conferência. |
+| `MURADE_INTEGRATION_TOKEN` | Senha comum entre os sistemas Rumvex (precisa ser igual no Fiscal, DP e Fisco IA). Sem ela, robôs de integração, ponte do Serpro e exclusão em cascata não funcionam. |
+| `MURADE_FISCAL_SERVER_URL` | Endereço do Rumvex Fiscal usado na sincronização de notas e na conferência. |
 | `MURADE_FISCAL_URL`, `MURADE_DP_URL`, `MURADE_CONTABIL_URL`, `MURADE_FISCOIA_URL` | Endereços dos sistemas para a conversa entre Agentes, exclusão em cascata e licença (DP). Se faltarem, o código usa endereços padrão `*.onrender.com`. |
-| `VITE_MURADE_FISCAL_URL`, `VITE_MURADE_CONTABIL_URL`, `VITE_MURADE_DP_URL` | Endereços públicos que aparecem nos botões "Módulos Murade" (vão para o navegador; nunca colocar segredo). |
+| `VITE_MURADE_FISCAL_URL`, `VITE_MURADE_CONTABIL_URL`, `VITE_MURADE_DP_URL` | Endereços públicos que aparecem nos botões "Módulos Rumvex" (vão para o navegador; nunca colocar segredo). |
 | `FISCOIA_OIDC_CLIENTS_JSON` | Configuração do acesso único (SSO) entre sistemas. Ver `docs/SSO_MULTISSISTEMA.md`. |
 
 **Inteligência artificial e voz**
@@ -304,7 +304,7 @@ Ficam no Render, em **Environment**. **Nunca** coloque valores neste manual, no 
 | `GEMINI_MODEL_RAPIDO` | Modelo rápido da Agente; `desligado` desliga o modelo rápido. |
 | `GEMINI_TTS_MODEL` | Modelo de voz do Gemini. |
 | `VOZ_PREMIUM` | `ligada` permite a voz premium (gasta a chave). Sem isso, usa a voz do navegador. |
-| `ELEVENLABS_API_KEY` | Voz da ElevenLabs (tela "IA Murade Voz Natural"). |
+| `ELEVENLABS_API_KEY` | Voz da ElevenLabs (tela "IA Murad Voz Natural"). |
 
 **E-mail e avisos**
 
@@ -369,7 +369,7 @@ não achei uso delas no código atual — **conferir** antes de apagar.
 | "O CNPJ do escritório ainda não foi cadastrado..." | Escritório cliente sem CNPJ. | Esperar o robô de empresas (até 10 min) ou cadastrar o CNPJ do escritório como dono. |
 | "Contrate o Integra Contador com o e-CNPJ do seu escritório e informe as credenciais." | Escritório não liberado pelo dono e sem credencial própria. | Liberar o escritório (usa o plano do dono) ou o escritório cadastra a credencial própria pelo DP. |
 | "O SERPRO negou o acesso: confira a procuração do cliente no e-CAC." | Falta procuração do cliente para o escritório. | Cliente faz a procuração no e-CAC (o código da procuração aparece para cada serviço). |
-| Erro sobre "token do procurador" / "autorizar a consulta em nome do escritório" | O Fiscal não entregou o token do procurador (certificado/termo do escritório fica no Fiscal). | Conferir no Murade Fiscal o certificado e o Termo de Autorização do escritório; conferir `MURADE_INTEGRATION_TOKEN` igual nos dois. |
+| Erro sobre "token do procurador" / "autorizar a consulta em nome do escritório" | O Fiscal não entregou o token do procurador (certificado/termo do escritório fica no Fiscal). | Conferir no Rumvex Fiscal o certificado e o Termo de Autorização do escritório; conferir `MURADE_INTEGRATION_TOKEN` igual nos dois. |
 | `/api/ready` com `"pronto": false` | Banco desconectado, migrações faltando ou chave de criptografia inválida. | Ver o campo que está errado na própria resposta; Logs; variáveis `FISCOIA_PG*` e `FISCOIA_DATA_ENCRYPTION_KEY`. |
 | "Agente indisponível: configure GEMINI_API_KEY no servidor." | Falta a chave do Gemini. | Cadastrar `GEMINI_API_KEY`. |
 | "Não foi possível falar com o serviço de IA agora." | Gemini fora ou modelo indisponível. | Tentar de novo; ver Logs ("Modelo rápido da Agente IA falhou"). Os nomes de modelo estão em `server.ts` — **conferir** se ainda existem no Google. |
@@ -422,7 +422,7 @@ src/server/                    Rotas e regras do servidor
   empresasDoFiscal.ts          Robô de empresas
   exclusaoEmpresa.ts           Cascata de exclusão e conferidor
   conferidorCertidoes.ts / conferidorLiberacoesSerpro.ts / avisoCobrancas.ts
-  agenteMotor.ts               Motor da Agente IA (igual nos sistemas Murade)
+  agenteMotor.ts               Motor da Agente IA (igual nos sistemas Rumvex)
   agenteFiscoIA.ts             Ferramentas da Agente do Fisco IA
   agentesEntreSistemas.ts      Conversa entre Agentes, URLs dos sistemas, tokenValido
   ferramentasEntreSistemas.ts  Ferramentas de perguntar/pedir a outro sistema
@@ -550,7 +550,7 @@ a Consulta CND ou qualquer endpoint pago. Só rota disparada por pessoa, com con
 - Rotas em `server.ts`: `POST /api/ai/agente` (conversa), `/api/ai/agente/confirmar`, `/api/ai/agente/recusar`,
   `/api/ai/agente/saudacao`, `/api/ai/agente/nome`. Exigem sessão e mesma origem; limite de 40 pedidos por 10 minutos
   por sessão; texto até 30.000 caracteres.
-- Motor: `src/server/agenteMotor.ts` (o mesmo nos sistemas Murade). A IA **não acessa o banco**: cada ferramenta chama
+- Motor: `src/server/agenteMotor.ts` (o mesmo nos sistemas Rumvex). A IA **não acessa o banco**: cada ferramenta chama
   uma rota interna com a sessão do usuário (`chamarApiComoUsuario`), então as mesmas permissões valem.
   Consultas rodam na hora; **alterações viram ação pendente** que a pessoa confirma no cartão.
 - Ferramentas do Fisco IA (`agenteFiscoIA.ts`): `listar_escritorios`, `listar_empresas`, `conferir_periodo`,
@@ -578,7 +578,7 @@ Todas as chamadas entre sistemas usam o cabeçalho `Authorization: Bearer <MURAD
 | Fiscal/DP → Fisco IA `/api/serpro/ponte/*` | Consulta, liberação, uso, DCTFWeb e credenciais do Serpro centralizados aqui | `serpro.routes.ts` |
 | Fisco IA → DP `GET /api/integracao/licenca` | Licença da empresa | `licenca.routes.ts` |
 | Agentes ↔ Agentes `POST /api/integracao/agente/mensagem` | Pedidos entre as Agentes IA (com reenvio pelo Robô Mensageiro) | `server.ts`, `agentesEntreSistemas.ts` |
-| Contábil | Só pela conversa entre Agentes, pela cascata via Fiscal e pelo link em "Módulos Murade". Não achei rota direta ao Contábil além disso — **conferir**. |
+| Contábil | Só pela conversa entre Agentes, pela cascata via Fiscal e pelo link em "Módulos Rumvex". Não achei rota direta ao Contábil além disso — **conferir**. |
 
 Fluxos que não podem falhar (Fiscal → Fisco IA de empresas e notas, exclusões): têm robô **e** conferidor.
 Toda função nova deve ganhar rotina de robô e de conferidor no mesmo padrão (`registrarRobo` + `executarRobo` em `server.ts`).

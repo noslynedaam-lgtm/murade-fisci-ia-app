@@ -3,6 +3,9 @@ import { ArrowRight, BriefcaseBusiness, Calculator, LoaderCircle, LogOut, Shield
 
 type Sistema = { id: string; nome: string; tipo: 'interno' | 'externo'; ssoAtivo: boolean };
 
+// Os nomes dos outros módulos vêm do cadastro do servidor e podem ainda estar com o nome antigo: só a tela mostra o novo.
+const nomeAtual = (nome: string) => nome.replace(/^Murade?(?= (?:Fiscal|Fisco IA|Agente IA|DP|Cont[aá]bil|Departamento Pessoal)\b)/i, 'Rumvex');
+
 type PortalSistemasMuradeProps = {
   onAbrirFiscoIa: () => void;
   onSair: () => void;
@@ -10,7 +13,7 @@ type PortalSistemasMuradeProps = {
 
 export default function PortalSistemasMurade({ onAbrirFiscoIa, onSair }: PortalSistemasMuradeProps) {
   const [sistemas, setSistemas] = useState<Sistema[]>([
-    { id: 'murade-fisco-ia', nome: 'Murad Fisco IA', tipo: 'interno', ssoAtivo: true },
+    { id: 'murade-fisco-ia', nome: 'Rumvex Fisco IA', tipo: 'interno', ssoAtivo: true },
   ]);
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState<string | null>(null);
@@ -27,7 +30,7 @@ export default function PortalSistemasMurade({ onAbrirFiscoIa, onSair }: PortalS
         if (!ativo) return;
         const autorizados = Array.isArray(body.sistemas) ? body.sistemas : [];
         const fiscoIa = autorizados.find((sistema) => sistema.id === 'murade-fisco-ia')
-          || { id: 'murade-fisco-ia', nome: 'Murad Fisco IA', tipo: 'interno' as const, ssoAtivo: true };
+          || { id: 'murade-fisco-ia', nome: 'Rumvex Fisco IA', tipo: 'interno' as const, ssoAtivo: true };
         setSistemas([fiscoIa, ...autorizados.filter((sistema) => sistema.id !== fiscoIa.id)]);
       })
       .catch((error: unknown) => {
@@ -42,7 +45,7 @@ export default function PortalSistemasMurade({ onAbrirFiscoIa, onSair }: PortalS
       <div className="mx-auto max-w-5xl">
         <header className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-indigo-700">Portal Murad</p>
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-indigo-700">Portal Rumvex</p>
             <h1 className="mt-1 text-3xl font-black tracking-tight text-slate-900">Meus sistemas</h1>
             <p className="mt-2 max-w-2xl text-sm text-slate-600">Entre no Fisco IA ou confira os outros módulos liberados para sua conta.</p>
           </div>
@@ -60,7 +63,7 @@ export default function PortalSistemasMurade({ onAbrirFiscoIa, onSair }: PortalS
             return (
               <article key={sistema.id} className={`rounded-2xl border bg-white p-5 shadow-sm ${interno ? 'border-indigo-200' : 'border-slate-200'}`}>
                 <div className={`flex h-11 w-11 items-center justify-center rounded-xl ${interno ? 'bg-indigo-900 text-amber-300' : 'bg-slate-100 text-slate-600'}`}><Icon className="h-5 w-5" /></div>
-                <h2 className="mt-4 text-lg font-bold text-slate-900">{sistema.nome}</h2>
+                <h2 className="mt-4 text-lg font-bold text-slate-900">{nomeAtual(sistema.nome)}</h2>
                 {interno ? (
                   <>
                     <p className="mt-1 text-sm text-slate-600">Compliance fiscal e ferramentas do Fisco IA.</p>

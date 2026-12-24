@@ -213,7 +213,7 @@ export default function SimuladorPC({ pedacinho, onAvancar }: SimuladorPCProps) 
                 <div className="flex items-center justify-between">
                   <div>
                     <h3 className="text-sm font-black text-slate-900">DCTFWeb Previdenciária & Fiscais</h3>
-                    <p className="text-xs text-amber-800">Exemplo fictício; transmissão oficial indisponível no Murad.</p>
+                    <p className="text-xs text-amber-800">Exemplo fictício; transmissão oficial indisponível no Rumvex.</p>
                   </div>
                   <button
                     type="button"

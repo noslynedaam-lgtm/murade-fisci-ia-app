@@ -122,13 +122,13 @@ export const MODULOS_SISTEMA: Record<string, PermissaoModulo> = {
   // 👑 RECURSOS EXCLUSIVOS MURADE (ADMINISTRADOR)
   admin: {
     id: 'admin',
-    nome: 'Painel MURAD',
+    nome: 'Painel RUMVEX',
     adminApenas: true,
     descricao: 'Controle mestre de clientes, contadores e gestão do sistema'
   },
   faturamento: {
     id: 'faturamento',
-    nome: 'Faturamento Murad',
+    nome: 'Faturamento Rumvex',
     adminApenas: true,
     descricao: 'Relatórios de faturamento e recebimento de mensalidades'
   },
@@ -140,7 +140,7 @@ export const MODULOS_SISTEMA: Record<string, PermissaoModulo> = {
   },
   precos: {
     id: 'precos',
-    nome: 'Preços & Planos Murad',
+    nome: 'Preços & Planos Rumvex',
     adminApenas: true,
     descricao: 'Configuração de valores de mensalidades e limites de CNPJ'
   },
@@ -158,7 +158,7 @@ export const MODULOS_SISTEMA: Record<string, PermissaoModulo> = {
 export function temPermissao(usuario: UsuarioAuth | null | undefined, moduloId: string): boolean {
   if (!usuario) return false;
   const isAdmin = ehUsuarioAdmin(usuario);
-  if (isAdmin) return true; // Murade vê TUDO!
+  if (isAdmin) return true; // Rumvex vê TUDO!
 
   const modulo = MODULOS_SISTEMA[moduloId];
   if (!modulo) return false;
@@ -177,7 +177,7 @@ export function obterMenuPermitido(tipoOuUsuario?: string | UsuarioAuth | null):
   
   if (isAdmin) {
     return [
-      'Painel MURAD',
+      'Painel RUMVEX',
       'Faturamento',
       'Bloqueio de Inadimplentes',
       'Preços & Planos',

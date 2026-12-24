@@ -1016,7 +1016,7 @@ export default function ConsultaGuiasReceita({ onVoltar = null }) {
               <div className="bg-slate-900 text-white p-3 flex items-center justify-between">
                 <div>
                   <span className="text-[10px] font-extrabold uppercase tracking-wider block text-amber-400">
-                    MURADE · CONTROLE LOCAL
+                    RUMVEX · CONTROLE LOCAL
                   </span>
                   <span className="text-sm font-black">
                     Registro informado pela equipe; não enviado ao órgão
