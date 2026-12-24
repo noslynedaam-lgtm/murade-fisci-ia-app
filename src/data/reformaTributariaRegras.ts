@@ -13,8 +13,8 @@ export type RegraReforma = {
   fonte: { titulo: string; url: string };
 };
 
-export const VERSAO_REGRAS = '2026.10.18';
-export const REGRAS_REVISADAS_EM = '2026-10-18';
+export const VERSAO_REGRAS = '2026.12.24';
+export const REGRAS_REVISADAS_EM = '2026-12-24';
 
 export const FONTES_OFICIAIS_REFORMA = {
   legislacao: {
@@ -33,6 +33,10 @@ export const FONTES_OFICIAIS_REFORMA = {
     titulo: 'CGSN atualiza regras do Simples Nacional para adequação à Reforma — Receita Federal',
     url: 'https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/agosto/cgsn-atualiza-regras-do-simples-nacional-para-adequacao-a-reforma-tributaria-do-consumo',
   },
+  adiamento: {
+    titulo: 'Comunicado conjunto de 23/12/2026: cobrança da CBS, do IBS e do Imposto Seletivo só em 01/03/2027 — Receita Federal e Comitê Gestor do IBS',
+    url: 'https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-conjunto-receita-federal-do-brasil-2013-rfb-e-comite-gestor-do-ibs-2013-cgibs',
+  },
   lei214: {
     titulo: 'Lei Complementar nº 214/2025 — texto compilado, Planalto',
     url: 'https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm',
@@ -48,11 +52,18 @@ export const ITENS_LEI: RegraReforma[] = [
     fonte: FONTES_OFICIAIS_REFORMA.cronograma,
   },
   {
-    id: 'transicao_cbs', vigencia: '2027–2028', referencia: 'EC 132/2023 e LC 214/2025, regras de transição e alterações posteriores',
+    id: 'teste_2027', vigencia: '01/01 a 28/02/2027', referencia: 'Comunicado conjunto RFB/CGIBS de 23/12/2026 (acordo homologado no STF, ADIs 8.053 e 8.071, sujeito ao Plenário)',
+    titulo: 'Cobrança adiada: janeiro e fevereiro ainda são teste',
+    mudanca: 'As notas mostram a CBS de 10,4% e o IBS de 0,1%, sem cobrança nem recolhimento. PIS, Cofins (também na importação), IPI e IOF-Seguros continuam até 28/02/2027, com as mesmas declarações. O Simples que não optou pelo regime regular não muda nada até essa data.',
+    efeito: 'Apurar, pagar e declarar PIS, Cofins e IPI de janeiro e fevereiro como sempre, e não somar o IBS e a CBS no valor cobrado do cliente.',
+    fonte: FONTES_OFICIAIS_REFORMA.adiamento,
+  },
+  {
+    id: 'transicao_cbs', vigencia: 'De 01/03/2027 a 2028', referencia: 'EC 132/2023 e LC 214/2025, regras de transição e alterações posteriores',
     titulo: 'CBS substitui PIS/COFINS; início da transição do IBS',
     mudanca: 'Começa a substituição de PIS/COFINS pela CBS e ocorre a fase inicial da transição do IBS, conforme legislação e cronograma oficiais atualizados.',
     efeito: 'Verificar parametrização fiscal, documentos e apropriação de créditos por operação e regime.',
-    fonte: FONTES_OFICIAIS_REFORMA.cronograma,
+    fonte: FONTES_OFICIAIS_REFORMA.adiamento,
   },
   {
     id: 'credito', vigencia: 'Conforme implantação do regime', referencia: 'LC 214/2025, arts. 47–51, com alterações posteriores',
@@ -76,7 +87,7 @@ export const ITENS_LEI: RegraReforma[] = [
     fonte: FONTES_OFICIAIS_REFORMA.cronograma,
   },
   {
-    id: 'seletivo', vigencia: 'A partir de 2027, conforme incidência legal', referencia: 'LC 214/2025, Livro II, com alterações posteriores',
+    id: 'seletivo', vigencia: 'A partir de 01/03/2027, conforme incidência legal', referencia: 'LC 214/2025, Livro II, com alterações posteriores',
     titulo: 'Imposto Seletivo',
     mudanca: 'Tributo federal aplicável a bens e serviços definidos em lei, conforme natureza do produto ou operação e regulamentação vigente.',
     efeito: 'Verificar classificação e enquadramento por item. O módulo não presume incidência com base apenas no CNAE geral.',

@@ -8,7 +8,7 @@ const VERSAO_REGRAS = /^\d{4}\.\d{2}(?:\.\d{2})?$/;
 const CAMPOS_TEXTO = ['receitaAnual', 'cargaAtual', 'comprasPotencialmenteCreditorias', 'percentualElegivel', 'setorReferencia', 'benchmarkSetor'] as const;
 const CAMPOS_PERIODO = ['2026', '2027_2028', '2029_2032', '2033'] as const;
 const REVISOES_VALIDAS = new Set(['PENDENTE', 'APLICA', 'NAO_APLICA']);
-const IDS_LEI = new Set(['fase_teste', 'transicao_cbs', 'credito', 'simples', 'transicao_icms_iss', 'seletivo', 'integral']);
+const IDS_LEI = new Set(['fase_teste', 'teste_2027', 'transicao_cbs', 'credito', 'simples', 'transicao_icms_iss', 'seletivo', 'integral']);
 
 function validarCenario(input: unknown): input is Record<string, unknown> {
   if (!input || typeof input !== 'object' || Array.isArray(input)) return false;
