@@ -14,7 +14,6 @@ const NOME_ANTIGO = /(?<![A-Za-z0-9_@.-])murade?(?:\s|&nbsp;|<[^>]{1,60}>)+(?:fi
 const SO_MURAD = /(?:painel|m[oó]dulos|portal|ambiente|central|diretoria|planos|sistemas?|administrado por|master|\bo|\bpelo|\bdo|\bao|\bno)\s+murade?(?![\w-]|\s+(?:contabilidade|assessoria|gest[aã]o))/gi;
 // Trechos permitidos, com o motivo.
 const TRECHOS_OK: Array<{ re: RegExp; motivo: string }> = [
-  { re: /sistema: "Murade Fisco IA"/, motivo: 'identidade do /api/health, lida por outros serviços' },
   { re: /se a pessoa disser "Murad Fiscal", "Murad DP" ou "Murad Contábil", entenda Rumvex/, motivo: 'instrução para a assistente entender o nome antigo' },
   { re: /O sistema se chamava Murad até dezembro\/2026/, motivo: 'idem' },
   { re: /'Painel MURADE?': 'admin'/, motivo: 'nome antigo ainda aceito para abrir a tela' },
@@ -47,7 +46,7 @@ test('não sobrou o nome antigo do sistema em texto visível', () => {
 
 test('nome e ícones novos no aplicativo, com o mesmo scope e start_url', () => {
   const m = JSON.parse(ler('public/manifest.webmanifest'));
-  assert.equal(m.name, 'Rumvex Fisco IA'); assert.equal(m.short_name, 'Rumvex Fisco IA');
+  assert.equal(m.name, 'Rumvex Fisco IA'); assert.equal(m.short_name, 'Fisco IA');
   assert.deepEqual([m.id, m.scope, m.start_url], [undefined, '/', '/']);
   for (const i of m.icons) assert.ok(fs.existsSync(path.join(RAIZ, 'public', i.src.split('?')[0])), i.src);
   assert.match(ler('index.html'), /<title>Rumvex Fisco IA/);
@@ -56,9 +55,45 @@ test('nome e ícones novos no aplicativo, com o mesmo scope e start_url', () => 
   assert.match(ler('src/screens/Auth/LoginScreen.tsx'), /logo-rumvex-fundo-escuro\.png/);
 });
 
-test('o que conversa com os outros sistemas não mudou, e a assistente continua Murad', () => {
-  assert.match(ler('server.ts'), /sistema: "Murade Fisco IA"/);
+test('o que conversa com os outros sistemas não mudou, e a assistente usa o nome de marca.ts', () => {
+  assert.match(ler('server.ts'), /sistema: NOME_SISTEMA/);
   assert.match(ler('src/server/empresasDoFiscal.ts'), /'murade-fiscal'/);
   assert.match(ler('src/server/agentesEntreSistemas.ts'), /MURADE_INTEGRATION_TOKEN/);
-  assert.match(ler('src/server/agenteFiscoIA.ts'), /a assistente, se chama Murad\. O SISTEMA se chama Rumvex/);
+  assert.match(ler('src/server/agenteFiscoIA.ts'), /a assistente, se chama \$\{NOME_ASSISTENTE\}.*O SISTEMA se chama Rumvex/);
+});
+
+// ===== Etapa 2 (dono, 24/12/2026: "não pode ter vestígio nenhum do Murad") =====
+/** Onde a palavra Murad ainda pode aparecer num texto do código, e por quê. Lista curta de propósito. */
+const PODE_FICAR: Array<{ re: RegExp; motivo: string }> = [
+  { re: /MURAD (?:Contabilidade|Assessoria|DP e Contabilidade)/i, motivo: 'nome do escritório (razão social), não do sistema' },
+  { re: /(?:chamar você de|sistema se chamava) Murad\b|"Murad (?:Fiscal|DP|Contábil)"/, motivo: 'instrução para a assistente entender quem usa o nome antigo' },
+  { re: /'(?:Painel MURADE?|IA Murade? Voz Natural|Voz Murade?)'/, motivo: 'nomes antigos de tela, ainda aceitos para abrir' },
+];
+const ARQUIVOS_DO_NOME = /src\/utils\/(marca|vozNaturalPtBr)\.ts$/; // o nome da assistente mora em marca.ts; vozNaturalPtBr ensina a pronúncia
+
+test('a palavra Murad não sobra solta: o nome da assistente vem só de NOME_ASSISTENTE', async () => {
+  const { default: tsc } = await import('typescript');
+  const { execFileSync: rodar } = await import('node:child_process');
+  const { readFileSync: lerArq } = await import('node:fs');
+  const { fileURLToPath: caminho } = await import('node:url');
+  const raiz = caminho(new URL('../..', import.meta.url));
+  const lista = rodar('git', ['ls-files', 'server.ts', 'src', 'server'], { cwd: raiz, encoding: 'utf8' }).trim().split('\n').filter((a) => /\.tsx?$/.test(a) && !/\.test\./.test(a) && !ARQUIVOS_DO_NOME.test(a));
+  const sobras: string[] = []; const usadas = new Set<number>();
+  for (const a of lista) {
+    const fonte = lerArq(raiz + a, 'utf8'); if (!/Murad|MURAD/.test(fonte)) continue;
+    const sf = tsc.createSourceFile(a, fonte, tsc.ScriptTarget.Latest, true, a.endsWith('x') ? tsc.ScriptKind.TSX : tsc.ScriptKind.TS);
+    const ver = (n: any): void => {
+      const K = tsc.SyntaxKind;
+      if (tsc.isStringLiteralLike(n) || tsc.isJsxText(n) || [K.TemplateHead, K.TemplateMiddle, K.TemplateTail].includes(n.kind)) {
+        let t = fonte.slice(n.getStart(sf), n.end);
+        PODE_FICAR.forEach((e, i) => { const r = new RegExp(e.re.source, e.re.flags.includes('i') ? 'gi' : 'g'); if (r.test(t)) { usadas.add(i); t = t.replace(r, ''); } });
+        const m = /(?<![\wÀ-ú/_.@-])(?:Murade?|MURADE?)(?![\wÀ-ú_-])/.exec(t);
+        if (m) sobras.push(`${a}:${sf.getLineAndCharacterOfPosition(n.getStart(sf)).line + 1} ${t.slice(Math.max(0, m.index - 40), m.index + 40)}`);
+      }
+      tsc.forEachChild(n, ver);
+    };
+    ver(sf);
+  }
+  assert.deepEqual(sobras, []);
+  assert.deepEqual(PODE_FICAR.filter((_, i) => !usadas.has(i)).map((e) => e.motivo), [], 'exceção que não serve mais: tire da lista');
 });

@@ -188,7 +188,7 @@ export default function Navbar({
       <div className="bg-slate-900 text-slate-300 text-[11px] py-1.5 px-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-slate-800">
         <div className="flex flex-wrap items-center gap-2">
           <span className="w-2 h-2 rounded-full bg-slate-400"></span>
-          <span className="font-black text-white tracking-wide">Rumvex Fisco IA</span>
+          <span className="font-black text-white tracking-wide">Fisco IA</span>
           <span className="text-slate-500">•</span>
           <span className="hidden sm:inline">Ferramentas de apoio fiscal com IA</span>
           <span className="text-slate-500 hidden sm:inline">•</span>

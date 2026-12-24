@@ -392,17 +392,17 @@ export function ModuloFiscalScreen({
   const sincronizarDocumentosMuradeFiscal = async () => {
     const empresa = empresaAtiva;
     if (!empresa?.idCentral || !empresa.tenantIdCentral) {
-      setMensagemRadar('Vincule esta empresa a um cadastro central antes de sincronizar com o Rumvex Fiscal.');
+      setMensagemRadar('Vincule esta empresa a um cadastro central antes de sincronizar com o Fiscal.');
       return;
     }
     if (!periodoSyncDesde || !periodoSyncAte || periodoSyncDesde > periodoSyncAte) {
       setMensagemRadar('Informe um período válido para a sincronização.');
       return;
     }
-    if (!window.confirm(`Consultar no Rumvex Fiscal os documentos armazenados para o CNPJ ${empresa.cnpj}, de ${periodoSyncDesde} a ${periodoSyncAte}? Os XMLs válidos serão gravados como pendentes de revisão no Fisco IA. Nenhum lançamento ou envio oficial será feito.`)) return;
+    if (!window.confirm(`Consultar no Fiscal os documentos armazenados para o CNPJ ${empresa.cnpj}, de ${periodoSyncDesde} a ${periodoSyncAte}? Os XMLs válidos serão gravados como pendentes de revisão no Fisco IA. Nenhum lançamento ou envio oficial será feito.`)) return;
 
     setSincronizandoFiscalCentral(true);
-    setMensagemRadar('Consultando o Rumvex Fiscal e validando documentos completos…');
+    setMensagemRadar('Consultando o Fiscal e validando documentos completos…');
     try {
       const resposta = await fetch(`/api/companies/${encodeURIComponent(empresa.idCentral)}/fiscal-source-sync`, {
         method: 'POST',
@@ -419,7 +419,7 @@ export function ModuloFiscalScreen({
       setMensagemRadar(`${resultado.mensagem} Consultados: ${resultado.consultados}; novos: ${resultado.importados}; já existentes: ${resultado.repetidos}; sem XML completo: ${resultado.semXmlCompleto}; recusados: ${resultado.rejeitados}${resultado.podeHaverMais ? '. Há mais documentos no período; repita a sincronização para continuar.' : '.'}${Array.isArray(resultado.avisos) && resultado.avisos.length ? ` Avisos: ${resultado.avisos.join(' ')}` : ''}`);
       notificarAtualizacaoDadosFiscais();
     } catch (error) {
-      setMensagemRadar(error instanceof Error ? error.message : 'Não foi possível sincronizar com o Rumvex Fiscal.');
+      setMensagemRadar(error instanceof Error ? error.message : 'Não foi possível sincronizar com o Fiscal.');
     } finally {
       setSincronizandoFiscalCentral(false);
     }
@@ -1085,7 +1085,7 @@ export function ModuloFiscalScreen({
                 <label className="sr-only" htmlFor="fiscoia-sync-ate">Data final da sincronização</label>
                 <input id="fiscoia-sync-ate" aria-label="Data final da sincronização" type="date" value={periodoSyncAte} onChange={e => { setPeriodoSyncAte(e.target.value); setCursorSyncFiscal(null); }} className="max-w-32 rounded border border-indigo-200 bg-white px-1.5 py-1 text-[10px]" />
                 <button type="button" onClick={() => void sincronizarDocumentosMuradeFiscal()} disabled={!empresaAtiva?.idCentral || !empresaAtiva?.tenantIdCentral || sincronizandoFiscalCentral} className="px-2 py-1.5 rounded-md bg-indigo-700 text-white text-[10px] font-bold disabled:opacity-50">
-                  <RefreshCw className={`w-3 h-3 inline mr-1 ${sincronizandoFiscalCentral ? 'animate-spin' : ''}`} />{sincronizandoFiscalCentral ? 'Sincronizando…' : cursorSyncFiscal ? 'Continuar sincronização' : 'Trazer do Rumvex Fiscal'}
+                  <RefreshCw className={`w-3 h-3 inline mr-1 ${sincronizandoFiscalCentral ? 'animate-spin' : ''}`} />{sincronizandoFiscalCentral ? 'Sincronizando…' : cursorSyncFiscal ? 'Continuar sincronização' : 'Trazer do Fiscal'}
                 </button>
               </div>
               <button type="button" onClick={executarConferenciaRadar} className="px-3 py-2 rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-800 text-xs font-bold">Conferir agora</button>

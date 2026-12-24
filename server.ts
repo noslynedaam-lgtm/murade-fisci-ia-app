@@ -1,3 +1,4 @@
+import { NOME_SISTEMA } from "./src/utils/marca";
 import { registrarRotaVozGemini } from './src/server/vozGeminiTTS';
 import express from "express";
 import path from "path";
@@ -122,7 +123,7 @@ function getGenAI(): GoogleGenAI | null {
 
 // Instruções da assistente: respostas fiscais atuais devem vir de busca e citar fontes.
 const SYSTEM_INSTRUCTION_FISCAL = `
-Você é o Fisco IA, assistente fiscal do Rumvex Fisco IA.
+Você é o Fisco IA, assistente fiscal do Fisco IA.
 Responda em português claro, direto e cordial. Não invente prazos, alíquotas, resultados de consultas ou integrações.
 Para legislação, obrigações, vencimentos e regras que possam mudar, use a ferramenta de pesquisa disponível nesta solicitação e priorize fontes oficiais brasileiras (gov.br, Receita Federal, SERPRO, SEFAZ competente, eSocial, Caixa ou prefeitura competente).
 Se não encontrar fonte oficial atual e suficiente, diga que não conseguiu confirmar e indique o órgão responsável. Cite os links retornados pela pesquisa.
@@ -146,7 +147,7 @@ app.get("/api/health", async (_req, res) => {
   res.json({
     status: "ok",
     assistente: "Fisco IA",
-    sistema: "Murade Fisco IA",
+    sistema: NOME_SISTEMA,
     // Um health check confirma apenas que o servidor respondeu. A existência
     // de uma chave não prova que o provedor ou a pesquisa web estão operantes.
     credencialIaConfigurada: Boolean(process.env.GEMINI_API_KEY),
@@ -426,7 +427,7 @@ app.post('/api/robos/empresas-fiscal/rodar', async (req, res) => {
   const u = await obterUsuarioDaSessao(req).catch(() => null);
   if (!u) return res.status(401).json({ sucesso: false, mensagem: 'Entre no Fisco IA.' });
   if (!u.ehAdmin) return res.status(403).json({ sucesso: false, mensagem: 'Somente o dono do sistema roda este robô.' });
-  if (!process.env.MURADE_INTEGRATION_TOKEN) return res.status(503).json({ sucesso: false, mensagem: 'A integração com o Rumvex Fiscal não está configurada neste servidor.' });
+  if (!process.env.MURADE_INTEGRATION_TOKEN) return res.status(503).json({ sucesso: false, mensagem: 'A integração com o Fiscal não está configurada neste servidor.' });
   try {
     const mensagem = await executarRobo('empresas_fiscal', executarEmpresasDoFiscal);
     return res.json({ sucesso: true, mensagem: mensagem ?? 'O robô já estava rodando; tente de novo em instantes.', resultado: ultimoResultadoEmpresasFiscal() });
@@ -447,8 +448,8 @@ app.post('/api/integracao/agente/mensagem', async (req, res) => {
   try { const r = await centralDePedidos.receber(req.body); return res.status(r.status).json(r.corpo); }
   catch { return res.status(503).json({ ok: false, erro: 'Não foi possível registrar agora.' }); }
 });
-registrarRobo({ id: 'sincronizador', nome: 'Robô Sincronizador (Fiscal → Fisco IA)', posto: 'coletor', missao: 'Ler do Rumvex Fiscal as notas já guardadas e levá-las ao Fisco IA, uma empresa por vez. Não consulta a SEFAZ.', intervaloMs: 60_000 });
-registrarRobo({ id: 'empresas_fiscal', nome: 'Robô de Empresas (Fiscal → Fisco IA)', posto: 'coletor', missao: 'Trazer ao Fisco IA toda empresa cadastrada no Rumvex Fiscal, no escritório certo (e-mail do dono igual). Só cria o que falta; nunca altera nem reativa o que foi excluído. Também preenche o CNPJ do escritório quando está vazio e o Fiscal o tem.', intervaloMs: 10 * 60_000 });
+registrarRobo({ id: 'sincronizador', nome: 'Robô Sincronizador (Fiscal → Fisco IA)', posto: 'coletor', missao: 'Ler do Fiscal as notas já guardadas e levá-las ao Fisco IA, uma empresa por vez. Não consulta a SEFAZ.', intervaloMs: 60_000 });
+registrarRobo({ id: 'empresas_fiscal', nome: 'Robô de Empresas (Fiscal → Fisco IA)', posto: 'coletor', missao: 'Trazer ao Fisco IA toda empresa cadastrada no Fiscal, no escritório certo (e-mail do dono igual). Só cria o que falta; nunca altera nem reativa o que foi excluído. Também preenche o CNPJ do escritório quando está vazio e o Fiscal o tem.', intervaloMs: 10 * 60_000 });
 registrarRobo({ id: 'mensageiro', nome: 'Robô Mensageiro', posto: 'integrador', missao: 'Reenviar pedidos entre as Agentes dos sistemas Rumvex que não chegaram ao destino.', intervaloMs: 60_000 });
 const timerMensageiro = setInterval(() => { executarRobo('mensageiro', () => centralDePedidos.reenviarPendentes()).catch(() => undefined); }, 60_000);
 timerMensageiro.unref();
@@ -489,7 +490,7 @@ const timerConferidorCarteira = setInterval(rodarConferidorCarteira, 2 * 60 * 60
 setTimeout(rodarConferidorCarteira, 4 * 60_000).unref();
 timerConferidorCarteira.unref();
 // Fisco IA → Contábil: reenvia ao Contábil as guias, dívidas e parcelamentos JÁ consultados (por clique) que ainda não chegaram lá. Não consulta o Serpro.
-registrarRobo({ id: 'envio_contabil', nome: 'Robô de Envio ao Contábil (guias, dívida ativa e parcelamentos)', posto: 'integrador', missao: 'A cada 2 horas, manda ao Rumvex Contábil as guias do DAS do MEI (principal, multa e juros), a dívida ativa e os parcelamentos (consolidação e parcelas pagas) que alguém JÁ consultou por clique no Integra Contador e que ainda não chegaram lá (pendente, com erro ou de empresa que ainda não estava no Contábil). Lá viram pré-lançamentos para a contadora conferir. Não consulta o Serpro e não gasta crédito.', intervaloMs: 2 * 60 * 60_000 });
+registrarRobo({ id: 'envio_contabil', nome: 'Robô de Envio ao Contábil (guias, dívida ativa e parcelamentos)', posto: 'integrador', missao: 'A cada 2 horas, manda ao Contábil as guias do DAS do MEI (principal, multa e juros), a dívida ativa e os parcelamentos (consolidação e parcelas pagas) que alguém JÁ consultou por clique no Integra Contador e que ainda não chegaram lá (pendente, com erro ou de empresa que ainda não estava no Contábil). Lá viram pré-lançamentos para a contadora conferir. Não consulta o Serpro e não gasta crédito.', intervaloMs: 2 * 60 * 60_000 });
 const rodarEnvioContabil = () => executarRobo('envio_contabil', async () => { const r = await roboEnvioContabil(obterPoolBanco()); if (!r.startsWith('Nada a enviar')) console.log(`[Envio ao Contábil] ${r}`); return r; });
 const timerEnvioContabil = setInterval(() => { rodarEnvioContabil().catch((e) => console.error('[Envio ao Contábil]', e?.message || e)); }, 2 * 60 * 60_000);
 setTimeout(() => { rodarEnvioContabil().catch((e) => console.error('[Envio ao Contábil]', e?.message || e)); }, 8 * 60_000).unref();
@@ -689,7 +690,7 @@ function gerarRespostaTributariaLocal(pergunta: string, isPrimeiraInteracao = fa
     return {
       sucesso: true,
       resposta: 'Olá, quem fala é o Fisco IA. Como posso ajudar?',
-      referencia: 'Rumvex Fisco IA',
+      referencia: 'Fisco IA',
       fontesWeb: [],
       origem: 'RESPOSTA_LOCAL'
     };
@@ -725,7 +726,7 @@ async function startServer() {
   }
 
   app.listen(PORT, "0.0.0.0", () => {
-    console.log(`Servidor Rumvex Fisco IA executando na porta ${PORT}. Integrações externas dependem de configuração.`);
+    console.log(`Servidor Fisco IA executando na porta ${PORT}. Integrações externas dependem de configuração.`);
     iniciarSincronizacaoAutomatica();
     if (process.env.FISCOIA_EMPRESAS_FISCAL !== '0' && process.env.MURADE_INTEGRATION_TOKEN) {
       setTimeout(() => void executarRobo('empresas_fiscal', executarEmpresasDoFiscal).then((m) => { if (m) console.log(`[empresas_fiscal] ${m}`); }).catch((e) => console.error(`[empresas_fiscal] falhou: ${String(e?.message || e).slice(0, 200)}`)), 60_000).unref();

@@ -76,7 +76,7 @@ export async function enviarItensAoContabil(cnpj: string, itens: ItemContabil[],
     try {
       const r = await buscar(`${cfg.url.replace(/\/$/, '')}/api/integracao/fiscoia/apuracoes`, { method: 'POST', headers: { Authorization: `Bearer ${cfg.token}`, 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ cnpj, versaoContrato: 1, apuracoes: itens.slice(i, i + 200) }), signal: AbortSignal.timeout(30_000) });
       const j: any = await r.json().catch(() => ({}));
-      if (r.status === 403) return { situacao: 'sem_contabil', mensagem: 'A empresa ainda não está cadastrada no Rumvex Contábil; o robô tenta de novo depois.', itens: itens.length };
+      if (r.status === 403) return { situacao: 'sem_contabil', mensagem: 'A empresa ainda não está cadastrada no Contábil; o robô tenta de novo depois.', itens: itens.length };
       if (!r.ok || j?.sucesso !== true) return { situacao: 'erro', mensagem: `O Contábil não confirmou (HTTP ${r.status}): ${String(j?.motivo || 'sem motivo').slice(0, 200)}`, itens: itens.length };
       criados += Number(j?.rascunhosContabeis?.criados) || 0;
     } catch (e: any) { return { situacao: 'erro', mensagem: `Não foi possível falar com o Contábil agora (${String(e?.message || e).slice(0, 120)}).`, itens: itens.length }; }

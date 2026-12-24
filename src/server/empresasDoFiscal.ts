@@ -23,7 +23,7 @@ export async function lerEmpresasDoFiscal(env: Record<string, string | undefined
   if (!token) throw new Error('MURADE_INTEGRATION_TOKEN não configurado.');
   const r = await buscar(`${urlDoSistema('fiscal', env)}/api/integracao/fiscal/empresas`, { headers: { Authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(30_000) });
   const j: any = await r.json().catch(() => ({}));
-  if (!r.ok || j?.sucesso !== true || !Array.isArray(j.empresas)) throw new Error(`O Rumvex Fiscal não entregou a lista de empresas (HTTP ${r.status}).`);
+  if (!r.ok || j?.sucesso !== true || !Array.isArray(j.empresas)) throw new Error(`O Fiscal não entregou a lista de empresas (HTTP ${r.status}).`);
   return j.empresas.map((e: any) => ({
     cnpj: normalizarCnpj(String(e?.cnpj ?? '')), razaoSocial: String(e?.razaoSocial ?? '').trim(), uf: String(e?.uf ?? '').trim().toUpperCase(),
     cidade: String(e?.cidade ?? '').trim(), regime: String(e?.regime ?? '').trim(), status: String(e?.status ?? ''), escritorio: String(e?.escritorio ?? '').trim().toLowerCase(),

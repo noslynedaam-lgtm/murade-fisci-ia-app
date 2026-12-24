@@ -765,7 +765,7 @@ export default function SerproHomologacaoScreen({ onVoltar, onNavegar }: SerproH
                       )}
                     </h3>
                     <p className="text-xs text-slate-600 mt-1">
-                      Acesse o portal da Loja SERPRO (<strong>loja.serpro.gov.br</strong>), cadastre o CNPJ da Murad / Assessoria Fiscal e aceite o Termo Geral de Prestação de Serviços Tecnológicos da União.
+                      Acesse o portal da Loja SERPRO (<strong>loja.serpro.gov.br</strong>), cadastre o CNPJ do seu escritório e aceite o Termo Geral de Prestação de Serviços Tecnológicos da União.
                     </p>
                   </div>
                 </div>

@@ -16,7 +16,7 @@ try { if (typeof localStorage !== 'undefined') localStorage.removeItem('murade_i
 export const VOZES_PREDEFINIDAS = [
   { id: 'native_pt_br', nome: 'Voz grátis do aparelho (a mais natural, escolhida em Voz da assistente)', tipo: 'Navegador' },
   { id: '21m00Tcm4TlvDq8ikWAM', nome: 'Voz Brasileira Natural (Feminina Suave)', tipo: 'ElevenLabs' },
-  { id: 'AZnzlk1XvdvUeBnXmlld', nome: 'Voz Executiva Murad (Masculina Clara)', tipo: 'ElevenLabs' },
+  { id: 'AZnzlk1XvdvUeBnXmlld', nome: 'Voz Executiva (Masculina Clara)', tipo: 'ElevenLabs' },
   { id: 'EXAVITQu4vr4xnSDxMaL', nome: 'Voz Contadora Amigável (Feminina)', tipo: 'ElevenLabs' },
 ];
 

@@ -1,3 +1,4 @@
+import { chamouAssistente, semNomeDaAssistente, VOCATIVOS_DO_NOME } from '../utils/marca';
 import { useEffect, useRef, useState } from 'react';
 import { EVENTO_MICROFONE_CHAT, microfoneDoChatAtivo } from '../utils/microfoneChat';
 import { falarHumana, pararHumana, humanaFalando, ajustarVoz, bipRapido, prepararVoz, respostaRapida } from '../utils/vozHumana';
@@ -27,7 +28,7 @@ const textoSemMarcas = (t: string): string => String(t || '')
   .trim();
 const limparTextoVoz = (t: string) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
 // Nomes com que a pessoa chama a Agente antes do comando ("Fisco, para").
-const NOMES_CHAMADA = ['fisco', 'fisca'];
+const NOMES_CHAMADA = ['fisco', 'fisca', ...VOCATIVOS_DO_NOME];
 
 export default function ChamadaPorVozFiscoIA() {
   const [ligada, setLigada] = useState<boolean>(() => {
@@ -151,7 +152,7 @@ export default function ChamadaPorVozFiscoIA() {
     // Um microfone por vez: enquanto o microfone do chat ouve, a chamada por voz pausa.
     if (!ligada || !SR || micChat) return;
     const limpar = (t: string) => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
-    const chamada = /\b(fisco|fisca|fisco ia)\b/;
+    const chamada = { test: (t: string) => /\b(fisco|fisca|fisco ia)\b/.test(t) || chamouAssistente(t) };
     let ativo = true;
     let tempoComando: number | undefined;
     const tempoPreparo = window.setTimeout(() => { void prepararVoz(); }, 2500);
@@ -194,7 +195,7 @@ export default function ChamadaPorVozFiscoIA() {
             window.clearTimeout(tempoComando);
             void perguntarRef.current(bruto.trim());
           } else if (chamada.test(texto)) {
-            const resto = bruto.replace(/^[\s,.!?]*(fisco ia|fisco)[\s,.!?:-]*/i, '').trim();
+            const resto = semNomeDaAssistente(bruto.replace(/^[\s,.!?]*(fisco ia|fisco)[\s,.!?:-]*/i, ''));
             if (resto.split(' ').length >= 3) void perguntarRef.current(resto);
             else {
               bipRapido(); falar('Pois não?');

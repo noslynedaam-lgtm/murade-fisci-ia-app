@@ -1,3 +1,4 @@
+import { NOME_ASSISTENTE } from '../utils/marca';
 import React, { useState, useEffect, useRef } from 'react';
 import { 
   Crown, LayoutDashboard, Building2, CalendarCheck, 
@@ -161,8 +162,10 @@ export default function MenuLateral({
     'Procuração RFB': 'procuracao',
     'DT-e Goiás': 'dteGoias',
     'IA Fiscal': 'iaFiscal',
-    'IA Murad Voz Natural': 'iaVoz',
+    'IA Murad Voz Natural': 'iaVoz', // nomes antigos, ainda aceitos
     'IA Murade Voz Natural': 'iaVoz',
+    [`IA ${NOME_ASSISTENTE} Voz Natural`]: 'iaVoz',
+    [`Voz ${NOME_ASSISTENTE}`]: 'iaVoz',
     'IA Voz': 'iaVoz',
     'Voz Murad': 'iaVoz',
     'Voz Murade': 'iaVoz',
@@ -219,7 +222,7 @@ export default function MenuLateral({
     { id: 'admin_precos', rotulo: 'Preços & Planos', icone: Tag, admin: true },
     { id: 'minhaConta', rotulo: 'Minha Conta', icone: User, admin: true },
     { id: 'calculadora', rotulo: 'Calculadora Fiscal', icone: Calculator, destaque: true, tag: 'DESTAQUE', admin: true },
-    { id: 'iaVoz', rotulo: 'IA Murad Voz Natural', icone: Volume2, tag: 'ElevenLabs', destaque: true, admin: true },
+    { id: 'iaVoz', rotulo: `IA ${NOME_ASSISTENTE} Voz Natural`, icone: Volume2, tag: 'ElevenLabs', destaque: true, admin: true },
     { id: 'videoAulas', rotulo: 'Vídeo Aulas', icone: Video, admin: true },
   ];
 
@@ -244,7 +247,7 @@ export default function MenuLateral({
     { id: 'minhaConta', rotulo: 'Minha Conta', icone: User },
     ...(isAdmin ? [{ id: 'admin', rotulo: 'Painel RUMVEX', icone: Crown, admin: true }] : []),
     { id: 'calculadora', rotulo: 'Calculadora Fiscal', icone: Calculator, destaque: true, tag: 'DESTAQUE' },
-    { id: 'iaVoz', rotulo: 'IA Murad Voz Natural', icone: Volume2, tag: 'ElevenLabs', destaque: true },
+    { id: 'iaVoz', rotulo: `IA ${NOME_ASSISTENTE} Voz Natural`, icone: Volume2, tag: 'ElevenLabs', destaque: true },
     { id: 'videoAulas', rotulo: 'Vídeo Aulas', icone: Video },
   ];
 

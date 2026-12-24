@@ -13,7 +13,7 @@ type PortalSistemasMuradeProps = {
 
 export default function PortalSistemasMurade({ onAbrirFiscoIa, onSair }: PortalSistemasMuradeProps) {
   const [sistemas, setSistemas] = useState<Sistema[]>([
-    { id: 'murade-fisco-ia', nome: 'Rumvex Fisco IA', tipo: 'interno', ssoAtivo: true },
+    { id: 'murade-fisco-ia', nome: 'Fisco IA', tipo: 'interno', ssoAtivo: true },
   ]);
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState<string | null>(null);
@@ -30,7 +30,7 @@ export default function PortalSistemasMurade({ onAbrirFiscoIa, onSair }: PortalS
         if (!ativo) return;
         const autorizados = Array.isArray(body.sistemas) ? body.sistemas : [];
         const fiscoIa = autorizados.find((sistema) => sistema.id === 'murade-fisco-ia')
-          || { id: 'murade-fisco-ia', nome: 'Rumvex Fisco IA', tipo: 'interno' as const, ssoAtivo: true };
+          || { id: 'murade-fisco-ia', nome: 'Fisco IA', tipo: 'interno' as const, ssoAtivo: true };
         setSistemas([fiscoIa, ...autorizados.filter((sistema) => sistema.id !== fiscoIa.id)]);
       })
       .catch((error: unknown) => {

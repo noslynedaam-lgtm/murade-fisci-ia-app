@@ -1,3 +1,4 @@
+import { NOME_ASSISTENTE } from '../../utils/marca';
 import React, { useState, useEffect } from 'react';
 import { 
   Volume2, 
@@ -120,7 +121,7 @@ export function IaMuradVozScreen({ usuario, onVoltar }: IaMuradVozScreenProps) {
               </span>
               <div>
                 <div className="font-extrabold text-base sm:text-lg bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 bg-clip-text text-transparent">
-                  🎤 IA MURAD
+                  🎤 IA {NOME_ASSISTENTE.toUpperCase()}
                 </div>
                 <div className="text-[11px] text-slate-500 font-medium">
                   Voz Natural Brasileira — Sem Robótica
@@ -165,7 +166,7 @@ export function IaMuradVozScreen({ usuario, onVoltar }: IaMuradVozScreenProps) {
             🎙️
           </div>
           <h1 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">
-            IA Murad — Demonstração de voz
+            IA {NOME_ASSISTENTE} — Demonstração de voz
           </h1>
           <p className="text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
             Teste a síntese de fala do navegador. A voz premium só funciona quando o provedor está configurado no servidor.

@@ -378,7 +378,7 @@ export function MonitorPendenciasFiscal() {
         const texto = `Encontrei ${atual.length} item(ns) local(is) para revisar em ${empresasComId.length} empresa(s). ${resumoPendencias(atual, empresas)}. A conferência usa apenas dados locais e não confirma obrigações ou transmissões nos portais.`;
         setAviso(texto);
         if (anterior === null && 'Notification' in window && Notification.permission === 'granted') {
-          new Notification('Rumvex Fiscal — itens para revisar', {
+          new Notification('Fiscal — itens para revisar', {
             body: `${texto} A conferência usa apenas os dados locais e não acessou portais oficiais.`,
             tag: 'murade-fiscal-pendencias-iniciais'
           });
@@ -404,7 +404,7 @@ export function MonitorPendenciasFiscal() {
       const texto = `${novas.length} nova(s) pendência(s) detectada(s) nos dados locais: ${resumoPendencias(novas, empresas)}. A conferência não acessou portais oficiais.`;
       setAviso(texto);
       if ('Notification' in window && Notification.permission === 'granted') {
-        new Notification('Rumvex Fiscal — pendência para revisar', {
+        new Notification('Fiscal — pendência para revisar', {
           body: `${texto} A consulta não acessou portais oficiais.`,
           tag: 'murade-fiscal-pendencias-carteira'
         });
@@ -413,7 +413,7 @@ export function MonitorPendenciasFiscal() {
       const texto = `${removidas.length} pendência(s) deixou(aram) de aparecer localmente. Confira antes de considerar resolvida.`;
       setAviso(texto);
       if ('Notification' in window && Notification.permission === 'granted') {
-        new Notification('Rumvex Fiscal — dados locais atualizados', {
+        new Notification('Fiscal — dados locais atualizados', {
           body: texto,
           tag: 'murade-fiscal-pendencias-atualizadas'
         });
@@ -427,7 +427,7 @@ export function MonitorPendenciasFiscal() {
         const texto = `${documentosNovos.length} novo(s) documento(s) local(is) detectado(s). Isso não confirma download nem consulta à SEFAZ.`;
         if (!novas.length && !removidas.length) setAviso(texto);
         if ('Notification' in window && Notification.permission === 'granted') {
-          new Notification('Rumvex Fiscal — novos registros locais', {
+          new Notification('Fiscal — novos registros locais', {
             body: texto,
             tag: 'murade-fiscal-documentos-locais-novos'
           });
@@ -472,7 +472,7 @@ export function MonitorPendenciasFiscal() {
       if (estado.assinaturas.length) {
         const texto = `Há ${estado.assinaturas.length} item(ns) local(is) para revisar: ${resumoPendencias(estado.assinaturas, empresas)}. Esta conferência não consultou portais oficiais.`;
         try {
-          new Notification('Rumvex Fiscal — itens locais para revisar', {
+          new Notification('Fiscal — itens locais para revisar', {
             body: texto,
             tag: 'murade-fiscal-pendencias-carteira'
           });

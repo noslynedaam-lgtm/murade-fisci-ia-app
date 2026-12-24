@@ -1,3 +1,4 @@
+import { NOME_ASSISTENTE } from '../utils/marca';
 import { UsuarioAuth } from '../types';
 
 /**
@@ -103,9 +104,9 @@ export const MODULOS_SISTEMA: Record<string, PermissaoModulo> = {
   },
   iaFiscal: {
     id: 'iaVoz',
-    nome: 'IA Murad (Voz & Fiscal)',
+    nome: `IA ${NOME_ASSISTENTE} (Voz & Fiscal)`,
     adminApenas: false,
-    descricao: 'Consultoria e auditoria tributária com a IA Murad Voz Natural'
+    descricao: `Consultoria e auditoria tributária com a IA ${NOME_ASSISTENTE} Voz Natural`
   },
   videoAulas: {
     id: 'videoAulas',

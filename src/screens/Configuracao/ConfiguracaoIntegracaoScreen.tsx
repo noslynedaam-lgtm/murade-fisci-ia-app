@@ -373,7 +373,7 @@ export function ConfiguracaoIntegracaoScreen({
             }`}
           >
             <span>🤖</span>
-            <span>Rumvex Fisco IA (Central Gov)</span>
+            <span>Fisco IA (Central Gov)</span>
           </button>
 
           <button
@@ -577,7 +577,7 @@ export function ConfiguracaoIntegracaoScreen({
               <div className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/20 text-[10px] font-black uppercase tracking-wider mb-2">
                 <Settings className="w-3 h-3" />
                 <span>
-                  Instância Ativa: {config.sistemaAtual === 'fiasco' ? '🤖 Rumvex Fisco IA (Central)' : config.sistemaAtual === 'dp' ? '🧑‍💼 RUMVEX DP' : '⚖️ RUMVEX FISCAL'}
+                  Instância Ativa: {config.sistemaAtual === 'fiasco' ? '🤖 Fisco IA (Central)' : config.sistemaAtual === 'dp' ? '🧑‍💼 RUMVEX DP' : '⚖️ RUMVEX FISCAL'}
                 </span>
               </div>
               <h1 className="text-xl sm:text-2xl font-black tracking-tight">
@@ -629,7 +629,7 @@ export function ConfiguracaoIntegracaoScreen({
                   type="text"
                   value={config.nomeContabilidade}
                   onChange={(e) => setConfig({ ...config, nomeContabilidade: e.target.value })}
-                  placeholder="Contabilidade Murad Ltda"
+                  placeholder="Contabilidade Exemplo Ltda"
                   className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-xs font-medium focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all"
                 />
               </div>
@@ -745,7 +745,7 @@ export function ConfiguracaoIntegracaoScreen({
                   <span className="text-2xl">🤖</span>
                   <div>
                     <div className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
-                      <span>Rumvex Fisco IA — Compliance Fiscal & Governo</span>
+                      <span>Fisco IA — Compliance Fiscal & Governo</span>
                       {config.sistemaAtual === 'fiasco' && (
                         <span className="text-[9px] bg-indigo-100 text-indigo-800 px-1.5 py-0.2 rounded font-black">
                           SISTEMA ATUAL

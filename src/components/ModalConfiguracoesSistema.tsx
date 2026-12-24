@@ -1,3 +1,4 @@
+import { NOME_ASSISTENTE } from '../utils/marca';
 import React, { useState, useEffect } from 'react';
 import { 
   X, Settings, Key, ShieldCheck, Building2, Calendar, 
@@ -796,7 +797,7 @@ export default function ModalConfiguracoesSistema({
                     }}
                     className="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold rounded-lg cursor-pointer"
                   >
-                    Tirar Dúvida com a IA Murad (Voz Natural)
+                    Tirar Dúvida com a IA {NOME_ASSISTENTE} (Voz Natural)
                   </button>
                 </div>
               </div>
