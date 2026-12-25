@@ -72,7 +72,7 @@ export default function SimuladorCelular({ pedacinho, onAvancar }: SimuladorCelu
                 </div>
                 <div className="space-y-2 text-left pt-2">
                   <div className="bg-white p-2 rounded-xl border border-slate-200 text-[11px]">
-                    contato@murade.com.br
+                    seu@email.com.br
                   </div>
                   <div className="bg-white p-2 rounded-xl border border-slate-200 text-[11px] text-slate-400">
                     ••••••••••••

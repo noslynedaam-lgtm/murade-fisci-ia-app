@@ -100,7 +100,7 @@ export function ConfiguracaoIntegracaoScreen({
       sistemaAtual: 'fiasco',
       cnpjContabilidade: '',
       nomeContabilidade: 'Contabilidade Integrada',
-      codigoLigacao: 'MURAD-2026',
+      codigoLigacao: 'RUMVEX-2026',
       urlDp: moduloDp,
       urlFiscal: moduloFiscal,
       urlFiasco: typeof window !== 'undefined' ? window.location.origin : '',
@@ -123,6 +123,7 @@ export function ConfiguracaoIntegracaoScreen({
       return {
         ...padrao,
         ...anterior,
+        codigoLigacao: !anterior.codigoLigacao || anterior.codigoLigacao === 'MURAD-2026' ? padrao.codigoLigacao : anterior.codigoLigacao, // código de exemplo com o nome antigo
         urlDp: moduloDp,
         urlFiscal: moduloFiscal,
         urlFiasco: typeof window !== 'undefined' ? window.location.origin : '',
@@ -293,7 +294,7 @@ export function ConfiguracaoIntegracaoScreen({
       sistemaAtual: 'fiasco',
       cnpjContabilidade: '',
       nomeContabilidade: 'Contabilidade Integrada',
-      codigoLigacao: 'MURAD-2026',
+      codigoLigacao: 'RUMVEX-2026',
       urlDp: moduloDp,
       urlFiscal: moduloFiscal,
       urlFiasco: typeof window !== 'undefined' ? window.location.origin : '',

@@ -97,3 +97,11 @@ test('a palavra Murad não sobra solta: o nome da assistente vem só de NOME_ASS
   assert.deepEqual(sobras, []);
   assert.deepEqual(PODE_FICAR.filter((_, i) => !usadas.has(i)).map((e) => e.motivo), [], 'exceção que não serve mais: tire da lista');
 });
+
+test('Gestão pelo nome curto e arquivos baixados com o nome novo (dono, 24/12/2026: "não ficar nada para trás")', () => {
+  const voz = ler('public/ia-murad-voz.html');
+  assert.match(voz, /<title>IA Vex/); assert.doesNotMatch(voz, /murad/i);
+  assert.doesNotMatch(ler('src/screens/IaVoz/IaMuradVozScreen.tsx'), /\(ia-murad-voz\.html\)/);
+  for (const f of ['SimuladorCelular', 'SimuladorPC']) assert.doesNotMatch(ler(`src/screens/VideoAulas/components/${f}.tsx`), /@murade/);
+  assert.doesNotMatch(ler('src/screens/Configuracao/ConfiguracaoIntegracaoScreen.tsx'), /codigoLigacao: 'MURAD-2026'/);
+});

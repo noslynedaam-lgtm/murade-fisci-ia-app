@@ -327,7 +327,7 @@ export function IaMuradVozScreen({ usuario, onVoltar }: IaMuradVozScreenProps) {
                 rel="noreferrer"
                 className="text-xs font-bold text-blue-600 hover:text-blue-800 flex items-center gap-1 hover:underline"
               >
-                <span>Abrir arquivo avulso de teste (ia-murad-voz.html) em nova aba</span>
+                <span>Abrir arquivo avulso de teste da voz em nova aba</span>
                 <ExternalLink className="w-3.5 h-3.5" />
               </a>
             </div>
